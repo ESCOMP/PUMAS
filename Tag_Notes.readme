@@ -1,6 +1,12 @@
 ====================================
-.. pumas_cam-release_v1.44
+.. pumas_cam-release_v1.46
 December 10, 2026 - Three graupel bug fixes: use the graupel fall-speed exponent 'bg' (instead of snow's 'bs') in the lambda exponent of the graupel sublimation ventilation term; remove a spurious air density factor from the graupel embryo number rate 'nscng'; and remove an extra 'precip_frac' factor in the graupel number reset of the final size-bound check.  These change answers when graupel is enabled (default for cam7).  Testing was done with coupled run 438.
+====================================
+.. pumas_cam-release_v1.45
+December 2, 2026 - Fix swapped CCPP standard names for the gridbox-mean (qXout/nXout) vs. conditional-sampling (qXout2/nXout2, gridbox mean times 'precip_frac') diagnostics in micro_pumas_ccpp.meta, and rename the corresponding dummy arguments in micro_pumas_ccpp.F90 (the products are now '*_times_precip_frac_out').  Argument order is unchanged, so CAM is not affected.
+====================================
+.. pumas_cam-release_v1.44
+November 23, 2026 - Correct the units for 'pumas_rercld_out' in micro_pumas_ccpp.meta ('um' -> 'm').  Metadata-only change; CAM regression tests are not impacted.
 ====================================
 .. pumas_cam-release_v1.43
 October 22, 2026 - Fix three outstanding bugs: correct operator precedence in 'ice_lambda_bounds(1)' ('1/2*dcs' -> '1/(2*dcs)'); use the droplet-number sink 'nprc1' instead of 'nprc' when 'accre_sees_auto' is set; and apply 'micro_mg_vtrmi_factor' once, after the small/large ice blend, to both the mass- and number-weighted ice fall speeds.  These change answers.
